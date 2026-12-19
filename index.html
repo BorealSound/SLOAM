@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLOAM — Atmospheric Speed & Inertia VST3 by BorealSound</title>
+  <meta name="description" content="SLOAM is a free real-time atmospheric speed, pitch, and tape inertia VST3 processor for Windows and macOS by BorealSound (founded by Yan Siniauski).">
+  <meta name="keywords" content="SLOAM VST3, BorealSound, Yan Siniauski, free tape stop plugin, slowed reverb vst, atmospheric audio plugin">
+  <link rel="canonical" href="https://github.io">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SLOAM — Atmospheric Speed & Inertia VST3">
+  <meta property="og:description" content="Real-time variable-speed, tape inertia, and distance filter VST3 processor for Windows & macOS. Free download by BorealSound.">
+  <meta property="og:image" content="https://github.io">
+
+  <!-- Микроразметка SoftwareApplication для Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SLOAM",
+    "operatingSystem": "Windows, macOS",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "BorealSound",
+      "founder": {
+        "@type": "Person",
+        "name": "Yan Siniauski",
+        "url": "https://github.io"
+      }
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #08080a;
+      --panel: #111115;
+      --panel-hover: #17171d;
+      --border: #23232b;
+      --border-light: #383844;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #7dd3fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      background-image: radial-gradient(circle at 50% 0%, #18181f 0%, #08080a 65%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 820px; margin: 0 auto; padding: 64px 24px 80px; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+
+    .top-nav a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .top-nav a:hover { color: var(--text); }
+
+    .hero { text-align: center; margin-bottom: 48px; }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle { max-width: 560px; margin: 0 auto 32px; font-size: 1.08rem; color: var(--muted); }
+
+    .dl-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary { background: #f4f4f5; color: #09090b; }
+    .btn-primary:hover { background: #ffffff; transform: translateY(-2px); }
+
+    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--panel-hover); border-color: var(--border-light); transform: translateY(-2px); }
+
+    .meta-note { font-size: 0.8rem; color: var(--dim); }
+
+    .showcase {
+      margin: 48px 0 60px;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .showcase img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 60px; }
+
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 6px; color: var(--text); }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    .install { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 48px; }
+    .install h2 { font-size: 1rem; margin-bottom: 12px; color: var(--text); }
+    .install ul { list-style: none; font-size: 0.9rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+    .install code { background: #1c1c22; padding: 2px 6px; border-radius: 5px; color: #e4e4e7; font-size: 0.84rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="top-nav">
+      <span>by <a id="studio-link" href="#" target="_blank" rel="noopener">BorealSound</a></span>
+      <a id="founder-top" href="#" target="_blank" rel="noopener">Founder: Yan Siniauski ↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">Free VST3 Effect · Windows & macOS</div>
+      <h1>SLOAM</h1>
+      <p class="subtitle">
+        Real-time variable-speed, tape inertia, and distance filter processor. Turn any melody, vocal, or synth into deep, drifting atmospheric textures.
+      </p>
+
+      <div class="dl-group">
+        <a id="dl-win" href="#" class="btn btn-primary">Download for Windows (.vst3)</a>
+        <a id="dl-mac" href="#" class="btn btn-secondary">Download for macOS (Universal)</a>
+      </div>
+      <div class="meta-note">v1.0.0 · 64-bit VST3 · Compatible with FL Studio, Ableton Live, Reaper, Logic & Cubase</div>
+    </header>
+
+    <div class="showcase">
+      <img src="preview.png" alt="SLOAM VST3 Plugin Interface by BorealSound">
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <h3>SPEED (0.25x – 2.00x)</h3>
+        <p>Smoothly slows down (pitching down up to -2 octaves) or accelerates incoming audio in real time.</p>
+      </div>
+      <div class="card">
+        <h3>INERTIA (0% – 100%)</h3>
+        <p>Controls the physical weight of speed transitions—from instant shifts to heavy magnetic tape braking.</p>
+      </div>
+      <div class="card">
+        <h3>AIR (300 Hz – 20 kHz)</h3>
+        <p>Warm low-pass distance filter designed to tame harsh high frequencies when slowing down.</p>
+      </div>
+      <div class="card">
+        <h3>MIX & FREEZE</h3>
+        <p>Parallel dry/wet blending plus an instant tape-stop brake that halts playback and spins back up.</p>
+      </div>
+    </section>
+
+    <section class="install">
+      <h2>Quick Installation</h2>
+      <ul>
+        <li><strong>Windows:</strong> Extract <code>SLOAM.vst3</code> into <code>C:\Program Files\Common Files\VST3\</code> and rescan plugins in your DAW.</li>
+        <li><strong>macOS (Intel & Apple Silicon):</strong> Extract <code>SLOAM.vst3</code> into <code>/Library/Audio/Plug-Ins/VST3/</code> and restart your DAW.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2026 BorealSound · All rights reserved</span>
+      <span>Created by <a id="founder-bot" href="#" target="_blank" rel="noopener">Yan Siniauski (Синявский Ян)</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const gh = "https://github." + "com";
+    const site = "https://theyatree.github." + "io/";
+    document.getElementById("studio-link").href = gh + "/BorealSound";
+    document.getElementById("founder-top").href = site;
+    document.getElementById("founder-bot").href = site;
+    document.getElementById("dl-win").href = gh + "/BorealSound/SLOAM/releases/download/v1.0.0/SLOAM_Windows_VST3.zip";
+    document.getElementById("dl-mac").href = gh + "/BorealSound/SLOAM/releases/download/v1.0.0/SLOAM_macOS_VST3.zip";
+  </script>
+
+</body>
+</html>
