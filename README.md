@@ -4,9 +4,7 @@
 
 > **Free real-time sound processor for Windows & macOS**, crafted by **[BorealSound](https://github.com/BorealSound)** (founded by **[Yan Siniauski](https://github.com/theyatree)**).
 
-![Windows](https://shields.io)
-![macOS](https://shields.io)
-![Price](https://shields.io)
+`VST3 (64-bit)` · `Windows & macOS (Universal)` · `Freeware v1.0.0`
 
 ---
 
